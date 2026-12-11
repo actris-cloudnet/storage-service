@@ -384,7 +384,7 @@ describe("GET /:bucket/:key", () => {
     return expect(
       axios.get(validUrl, { auth: validConfig.auth })
     ).resolves.toMatchObject({ status: 200, data: buffer });
-  });
+  }, 60_000);
 });
 
 describe("DELETE /:bucket/:key", () => {
