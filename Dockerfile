@@ -1,14 +1,14 @@
-FROM node:22 AS dev
+FROM node:26 AS dev
 WORKDIR /app
 
-FROM node:22 AS builder
+FROM node:26 AS builder
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . ./
 RUN npm run build
 
-FROM node:22 AS prod
+FROM node:26 AS prod
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=builder /app/package*.json ./
